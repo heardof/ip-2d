@@ -25,6 +25,9 @@ assets/
   rig_a/                A 版正面骨架图层 + 关节轴心
     body.png / armL.png / armR.png / legL.png / legR.png
     pivots.json         armL(420,486) armR(868,486) legL(566,742) legR(722,742)
+assets/opening/
+  title_5s.mp4          片头 5s（白线横扫 → 盐粒落饭 → 角色走入+竖排标题 → 眼部特写 EP.01）
+  end_6s.mp4            片尾 6s（角色淡入 → 指向+关注钮 → 下期见 → 预告卡）
 assets/demo/            成品演示
   A_actions.mp4        站立（呼吸/眨眼/说话）→挥手→指向→摊手，8.4s
   A_walk.mp4           侧身走路循环，3s
@@ -60,6 +63,7 @@ legacy/                 已废弃的手写矢量方案（仅留档，不再迭�
 - 呼吸为整帧缩放 ±1%，不改构图
 - 姿势切换用 0.1s 交叉淡化，避免整图跳帧
 - 输出 `ffmpeg -framerate 24 -i f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18`
+- 片头片尾画布 1080×1920（竖屏），纯程序化排版，不额外绘图
 
 ## 本地预览
 
