@@ -1,0 +1,80 @@
+# 吃饭不放盐 · 2D 角色资产库
+
+个人科普/教学视频用的可复用 2D 角色 IP。一个主角两套体能：**A 少年版**（头身比 1:5，正片主讲）和 **B Q 版**（头身比 1:4.5，吉祥物、表情包、封面）。每期视频直接调用这里的立绘与姿态，不用重画。
+
+![A 版姿态](assets/demo/A_poses.png)
+![B 版姿态](assets/demo/B_poses.png)
+
+## 目录
+
+```
+assets/
+  ip_a/                 A 少年版
+    base.png            正面母版（透明，1254×1881）
+    p_blink.png         眨眼补丁（与母版像素级对齐，局部贴脸）
+    p_talk.png          说话补丁（口型微张，同上）
+    gestures/           挥手 / 指向 / 摊手
+    walk/               侧身走路 4 帧循环
+  ip_b/                 B Q 版
+    base.png            正面母版（透明，1254×1881）
+    eyes_closed.png     闭眼（整图替换）
+    happy.png           开心大笑
+    expressions.png     三种表情横向拼图
+    gestures/           挥手 / 指向 / 摊手 / 说话张口
+    walk/               n1–n4 侧身走路 4 帧循环
+  rig_a/                A 版正面骨架图层 + 关节轴心
+    body.png / armL.png / armR.png / legL.png / legR.png
+    pivots.json         armL(420,486) armR(868,486) legL(566,742) legR(722,742)
+assets/demo/            成品演示
+  A_actions.mp4        站立（呼吸/眨眼/说话）→挥手→指向→摊手，8.4s
+  A_walk.mp4           侧身走路循环，3s
+  A_idle.mp4           纯站立讲解，5s
+  B_actions.mp4        站立→挥手→指向→摊手，7.8s
+  B_walk.mp4           侧身走路循环，2.7s
+  A_poses.png 等        姿态总表
+style-bible.json        色板 / 字体 / 版式规矩
+characters.json         角色参数与动作清单
+docs/RIG.md             合成与绑定说明（画布、缩放、轴心、补丁）
+scripts/compose.py      把一个序列帧目录打包成 mp4
+legacy/                 已废弃的手写矢量方案（仅留档，不再迭代）
+```
+
+## 动作清单
+
+| 动作 | A 少年版 | B Q 版 |
+| --- | --- | --- |
+| 呼吸（±1%，周期 3.2s） | ✅ 程序化 | ✅ 程序化 |
+| 眨眼 | ✅ 局部补丁，不跳帧 | ✅ 整图替换 |
+| 说话（8fps 交替） | ✅ 局部口型补丁 | ✅ 张口整图切换 |
+| 正面摆臂 ±10° | ✅ rig_a 切层旋转 | — |
+| 侧身走路 | ✅ 4 帧循环 | ✅ 4 帧循环 |
+| 挥手 | ✅ | ✅ |
+| 指向 | ✅ | ✅ |
+| 摊手 | ✅ | ✅ |
+
+> 侧面姿态靠绘图模型生成，正面手部姿态也用姿态图而不是旋转原画——旋转会把袖子撕开。
+
+## 合成规矩
+
+- 画布 720×1080，底色 `#0E1116`，角色统一缩放到高 940，底边对齐 y=1030
+- 呼吸为整帧缩放 ±1%，不改构图
+- 姿势切换用 0.1s 交叉淡化，避免整图跳帧
+- 输出 `ffmpeg -framerate 24 -i f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18`
+
+## 本地预览
+
+直接打开 `index.html`（视频与素材都在同目录，双击即可，无需服务器）。
+
+## 使用
+
+```bash
+git clone https://github.com/heardof/ip-2d.git
+```
+
+取 `assets/ip_a/base.png` 或 `assets/ip_b/base.png` 作为立绘底，按 `docs/RIG.md` 叠补丁和姿态，导出序列帧后用 `scripts/compose.py` 打包。
+
+## 规矩
+
+- 角色形象、配色、字体一套到底，不外借、不改比例
+- 新动作以**姿态图**放入 `gestures/`，不要靠旋转/拉伸原画
+- 每张新素材必须是透明底 PNG、全身完整、构图与原版一致

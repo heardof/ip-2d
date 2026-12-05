@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>吃饭不放盐 · 角色资产预览</title>
+<style>
+  :root{ --ink:#0E1116; --paper:#F2F5F8; --mist:#C9D8E8; --salt:#8A7FD6; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--paper);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 28px 96px}
+  h1{font-size:30px;letter-spacing:.02em;margin:0 0 6px}
+  .sub{color:var(--mist);opacity:.7;font-size:14px;letter-spacing:.08em}
+  .lead{color:var(--mist);line-height:1.9;font-size:15px;margin:28px 0 0;max-width:760px}
+  .palette{display:flex;gap:10px;margin:24px 0 0;flex-wrap:wrap}
+  .sw{width:88px;border-radius:10px;overflow:hidden;border:1px solid rgba(201,216,232,.16)}
+  .sw i{display:block;height:52px}
+  .sw b{display:block;padding:7px 9px;font-size:11px;font-weight:500;letter-spacing:.04em;background:#151A21}
+  section{margin-top:64px}
+  h2{font-size:18px;letter-spacing:.06em;margin:0 0 4px}
+  h2 span{color:var(--salt);font-size:12px;margin-left:10px;letter-spacing:.1em}
+  .note{color:var(--mist);opacity:.65;font-size:13px;line-height:1.8;margin:8px 0 22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:#151A21;border:1px solid rgba(201,216,232,.13);border-radius:14px;overflow:hidden}
+  .card:hover{border-color:rgba(138,127,214,.5)}
+  .card video,.card img{width:100%;display:block;background:#0E1116}
+  .card p{margin:0;padding:12px 14px 14px;font-size:13px;color:var(--mist);line-height:1.7}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 26px}
+  a.tag{border:1px solid rgba(201,216,232,.22);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--mist);text-decoration:none}
+  a.tag:hover{border-color:var(--salt);color:#fff}
+  footer{margin-top:80px;padding-top:22px;border-top:1px solid rgba(201,216,232,.12);
+    color:var(--mist);opacity:.55;font-size:12px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>吃饭不放盐</h1>
+  <div class="sub">2D 角色资产库 · A 少年版 1:5 · B Q 版 1:4.5</div>
+
+  <p class="lead">一个主角两套身体：A 版负责正片讲解，B 版做吉祥物、表情和封面。每期视频直接调这里的立绘和姿态，不用重画。</p>
+
+  <div class="palette">
+    <div class="sw"><i style="background:#0E1116"></i><b>#0E1116</b></div>
+    <div class="sw"><i style="background:#F2F5F8"></i><b>#F2F5F8</b></div>
+    <div class="sw"><i style="background:#C9D8E8"></i><b>#C9D8E8</b></div>
+    <div class="sw"><i style="background:#8A7FD6"></i><b>#8A7FD6</b></div>
+    <div class="sw"><i style="background:#FFFFFF"></i><b>#FFFFFF</b></div>
+  </div>
+
+  <section>
+    <h2>A 少年版<span>PRIMARY · 正片主讲</span></h2>
+    <p class="note">站立（呼吸 / 眨眼 / 说话）→ 挥手 → 指向 → 摊手。表情用局部补丁贴脸，所以换表情不会整张图跳位。</p>
+    <div class="grid">
+      <div class="card"><video src="assets/demo/A_actions.mp4" autoplay loop muted playsinline></video><p>A_actions · 8.4s</p></div>
+      <div class="card"><video src="assets/demo/A_walk.mp4" autoplay loop muted playsinline></video><p>A_walk · 侧身走路 4 帧循环</p></div>
+    </div>
+    <div class="row">
+      <a class="tag" href="assets/ip_a/base.png">母版 base.png</a>
+      <a class="tag" href="assets/ip_a/p_blink.png">眨眼补丁</a>
+      <a class="tag" href="assets/ip_a/p_talk.png">说话补丁</a>
+      <a class="tag" href="assets/ip_a/gestures/wave.png">挥手</a>
+      <a class="tag" href="assets/ip_a/gestures/point.png">指向</a>
+      <a class="tag" href="assets/ip_a/gestures/shrug.png">摊手</a>
+      <a class="tag" href="assets/demo/A_poses.png">姿态总表</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>B Q 版<span>MASCOT · 表情包 / 封面</span></h2>
+    <p class="note">同一套色板和服装，头身比压到 1:4.5。适合做封面主视觉、贴纸、转场小角色。</p>
+    <div class="grid">
+      <div class="card"><video src="assets/demo/B_actions.mp4" autoplay loop muted playsinline></video><p>B_actions · 7.8s</p></div>
+      <div class="card"><video src="assets/demo/B_walk.mp4" autoplay loop muted playsinline></video><p>B_walk · 侧身走路 4 帧循环</p></div>
+    </div>
+    <div class="row">
+      <a class="tag" href="assets/ip_b/base.png">母版 base.png</a>
+      <a class="tag" href="assets/ip_b/eyes_closed.png">闭眼</a>
+      <a class="tag" href="assets/ip_b/happy.png">开心</a>
+      <a class="tag" href="assets/ip_b/gestures/wave.png">挥手</a>
+      <a class="tag" href="assets/ip_b/gestures/point.png">指向</a>
+      <a class="tag" href="assets/ip_b/gestures/shrug.png">摊手</a>
+      <a class="tag" href="assets/ip_b/gestures/talk.png">说话</a>
+      <a class="tag" href="assets/demo/B_poses.png">姿态总表</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>走路帧<span>WALK CYCLE</span></h2>
+    <p class="note">4 帧一循环，24fps 下每帧保持 4 帧画面，约 0.67 秒一个步频。</p>
+    <div class="grid">
+      <div class="card"><img src="assets/demo/A_walk_frames.png" alt="A walk frames"><p>A 版走路四帧</p></div>
+      <div class="card"><img src="assets/demo/B_walk_frames.png" alt="B walk frames"><p>B 版走路四帧</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>使用<span>RULES</span></h2>
+    <p class="note">画布 720×1080，底色 #0E1116，角色缩放到高 940、底边落在 y=1030。姿势切换 0.1s 交叉淡化。新动作一律以姿态图放进 gestures/，不要靠旋转原画——会把袖子撕开。</p>
+    <div class="row">
+      <a class="tag" href="README.md">README</a>
+      <a class="tag" href="docs/RIG.md">合成与绑定说明</a>
+      <a class="tag" href="style-bible.json">style-bible.json</a>
+      <a class="tag" href="characters.json">characters.json</a>
+    </div>
+  </section>
+
+  <footer>吃饭不放盐 · 少盐，多味。<br>assets © 个人 IP 用途，请勿商用转售。</footer>
+</div>
+</body>
+</html>

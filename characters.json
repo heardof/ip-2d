@@ -1,0 +1,48 @@
+{
+  "A": {
+    "name": "少年版",
+    "role": "正片主讲",
+    "headBodyRatio": "1:5",
+    "source": "assets/ip_a/base.png",
+    "canvas": [1254, 1881],
+    "palette": ["#FFFFFF", "#C9D8E8", "#8A7FD6", "#0E1116"],
+    "patches": {
+      "blink": "assets/ip_a/p_blink.png",
+      "talk": "assets/ip_a/p_talk.png"
+    },
+    "gestures": {
+      "wave": "assets/ip_a/gestures/wave.png",
+      "point": "assets/ip_a/gestures/point.png",
+      "shrug": "assets/ip_a/gestures/shrug.png"
+    },
+    "walk": ["assets/ip_a/walk/w1.png", "assets/ip_a/walk/w2.png", "assets/ip_a/walk/w3.png", "assets/ip_a/walk/w4.png"],
+    "rig": {
+      "body": "assets/rig_a/body.png",
+      "armL": "assets/rig_a/armL.png",
+      "armR": "assets/rig_a/armR.png",
+      "legL": "assets/rig_a/legL.png",
+      "legR": "assets/rig_a/legR.png",
+      "pivots": {"armL": [420, 486], "armR": [868, 486], "legL": [566, 742], "legR": [722, 742]}
+    },
+    "actions": ["idle", "blink", "talk", "armSwing", "walk", "wave", "point", "shrug"]
+  },
+  "B": {
+    "name": "Q 版",
+    "role": "吉祥物 / 表情包 / 封面",
+    "headBodyRatio": "1:4.5",
+    "source": "assets/ip_b/base.png",
+    "canvas": [1254, 1881],
+    "patches": {
+      "closedEyes": "assets/ip_b/eyes_closed.png",
+      "happy": "assets/ip_b/happy.png"
+    },
+    "gestures": {
+      "wave": "assets/ip_b/gestures/wave.png",
+      "point": "assets/ip_b/gestures/point.png",
+      "shrug": "assets/ip_b/gestures/shrug.png",
+      "talk": "assets/ip_b/gestures/talk.png"
+    },
+    "walk": ["assets/ip_b/walk/n1.png", "assets/ip_b/walk/n2.png", "assets/ip_b/walk/n3.png", "assets/ip_b/walk/n4.png"],
+    "actions": ["idle", "blink", "talk", "walk", "wave", "point", "shrug"]
+  }
+}

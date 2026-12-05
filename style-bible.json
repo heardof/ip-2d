@@ -1,0 +1,32 @@
+{
+  "ip": "吃饭不放盐",
+  "theme": "实验室里的清淡人生",
+  "palette": {
+    "ink": "#0E1116",
+    "paper": "#F2F5F8",
+    "mist": "#C9D8E8",
+    "saltPurple": "#8A7FD6",
+    "pureWhite": "#FFFFFF"
+  },
+  "typography": {
+    "title": "思源黑体 Heavy（竖排片头）",
+    "body": "思源黑体 Regular",
+    "accent": "Source Serif（引用/数据注释）"
+  },
+  "layout": {
+    "canvas": [720, 1080],
+    "characterHeight": 940,
+    "baselineY": 1030,
+    "safeMarginX": 60
+  },
+  "motif": ["盐粒", "白色线条", "玻璃器皿轮廓"],
+  "voice": {
+    "opening": "今天这期，不放盐。",
+    "closing": "少盐，多味。我是吃饭不放盐，下期见。"
+  },
+  "rules": [
+    "背景只用 #0E1116 或纯白，不加渐变噪点",
+    "角色永远是冷色调，禁止加暖色滤镜",
+    "标题竖排、右对齐、一次只出现一行"
+  ]
+}
