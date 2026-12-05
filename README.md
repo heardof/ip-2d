@@ -25,9 +25,18 @@ assets/
   rig_a/                A 版正面骨架图层 + 关节轴心
     body.png / armL.png / armR.png / legL.png / legR.png
     pivots.json         armL(420,486) armR(868,486) legL(566,742) legR(722,742)
-assets/opening/
-  title_5s.mp4          片头 5s（白线横扫 → 盐粒落饭 → 角色走入+竖排标题 → 眼部特写 EP.01）
-  end_6s.mp4            片尾 6s（角色淡入 → 指向+关注钮 → 下期见 → 预告卡）
+assets/transition/       ★ 主用：透视镜转场，不占视频时长
+  A_lens_in.mp4         0.8s，全身 → 眼睛推镜 → 收黑，接正片第一帧
+  B_lens_in.mp4         0.8s，Q 版同款
+  A_lens_out.mp4        0.7s，正片末尾 → 收回到眼睛 → 黑
+  B_lens_out.mp4        0.7s
+assets/branding/
+  badge_vertical.png    竖排角标（透明底，常驻）
+  badge_horizontal.png  横排角标
+  avatar_mark.png       圆形头像章
+assets/opening/optional/
+  title_5s.mp4          旧的长片头（5s），不推荐，仅留档
+  end_6s.mp4            旧的长片尾（6s），不推荐，仅留档
 assets/demo/            成品演示
   A_actions.mp4        站立（呼吸/眨眼/说话）→挥手→指向→摊手，8.4s
   A_walk.mp4           侧身走路循环，3s
@@ -63,7 +72,8 @@ legacy/                 已废弃的手写矢量方案（仅留档，不再迭�
 - 呼吸为整帧缩放 ±1%，不改构图
 - 姿势切换用 0.1s 交叉淡化，避免整图跳帧
 - 输出 `ffmpeg -framerate 24 -i f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18`
-- 片头片尾画布 1080×1920（竖屏），纯程序化排版，不额外绘图
+- 转场画布 1080×1920（竖屏）：0.8s 从整身推到眼睛、再收黑，直接接内容，不单独占用时长
+- 品牌识别靠常驻角标，不靠片头卡
 
 ## 本地预览
 
