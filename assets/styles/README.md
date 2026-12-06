@@ -5,13 +5,13 @@
 | 风格 | 生成方式 | 样片 | 关键处理 |
 | --- | --- | --- | --- |
 | 像素 16-bit | 程序化（60×170 sprite 整数放大，无生图） | clips/pixel.mp4 | 15 色量化 + ×9 最近邻，像素块 9px 硬边；脚本 `scripts/style_pixel.py` |
-| 黏土定格 | 绘图模型转译 + 程序化 | clips/clay.mp4 | 12fps 抽帧 + 微抖动 + 顶光 + 次表面柔光 |
+| 黏土定格 | 程序化（原图提亮 + 手捏光照） | clips/clay.mp4 | 人物 1552px、提亮 1.22、左上主光、2 帧一拍微抖动；脚本 `scripts/style_fix4.py` |
 | 三维卡通 | 绘图模型转译 + 程序化 | clips/toon3d.mp4 | 三点光 + 轮廓光 + 缓推 + 软阴影 |
-| 美式漫画 | 绘图模型转译 + 程序化 | clips/comic.mp4 | 粗描边 + 网点 + 分格黑框 + 6 阶色 |
+| 美式漫画 | 程序化（原图 6 阶色 + 2px 墨线 + 暗部网点） | clips/comic.mp4 | 网点只落暗部（点距 26px、点径 60%），脸与亮面不铺网；脚本 `scripts/style_fix4.py` |
 | 水彩晕染 | 程序化（base.png 柔化+湿边，无生图） | clips/watercolor.mp4 | 冷白纸底 + 三块淡蓝水洗 + 湿边加深 + 纸纹颗粒 + 外圈淡蓝晕；脚本 `scripts/style_watercolor.py` |
 | 剪纸定格 | 程序化（base.png 色阶分层，无生图） | clips/papercut.mp4 | 3px 纸边白茬 + 纸片厚度 + 双层零模糊硬投影 + 静态纸纤维；脚本 `scripts/style_papercut.py` |
-| 国风水墨 | 绘图模型转译 + 程序化 | clips/ink.mp4 | 宣纸底 + 淡墨远山 + 朱红印章 |
-| 低多边形 | 绘图模型转译 + 程序化 | clips/lowpoly.mp4 | 面片化 + 冷光轮廓 + 软影 |
+| 国风水墨 | 程序化（原图墨青分染 + 3px 墨线） | clips/ink.mp4 | 人物 1552px、提亮 1.10 提对比、宣纸底 + 虚化远山 + 朱红「盐」印；脚本 `scripts/style_fix4.py` |
+| 低多边形 | 程序化（面片化回溶 40% 原图） | clips/lowpoly.mp4 | 11px 面片 + 青蓝轮廓光 + 提亮，保五官；脚本 `scripts/style_fix4.py` |
 | 沙动画 | 绘图模型转译（全幅保留底） | clips/sand.mp4 | 灯箱金沙 + 飘落沙粒 + 暖光呼吸 |
 | VHS 录像带 | 绘图模型转译（全幅保留底） | clips/vhs.mp4 | 扫描线 + 红蓝色差 + 噪点 + 跟踪亮带 + PLAY/REC/时间码 OSD |
 | 蜡笔手绘 | 绘图模型转译（全幅保留底） | clips/crayon.mp4 | 粗纹纸 + 蜡质描边 + 低频纸纹 + 2 帧手绘抖动 |
