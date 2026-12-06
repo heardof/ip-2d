@@ -30,8 +30,8 @@
 - [x] 2026-12-06 修 `clay.mp4` 时长只有 1.08s 的问题，2× 延展到 52 帧；重制 `avatar_mark.png`（盐字居中）
 
 ## P0 必补
-- [ ] 开场男声配音：三个候选已出（assets/audio/voice_c1~c3），推荐 c1，光带前收尾；待用户定音色后把 `scripts/tts_kokoro.py` 的 DEFAULT_VOICE 写死
-- [ ] 全片配音：正文逐句合成 + 0.25s 气口，按分镜时间轴对齐（依赖定版音色）
+- [x] 2026-12-06 开场男声定版：用户否掉低沉路线（c1/c2 偏低、显闷），定 **青春明亮男大** —— `assets/audio/voice_main_youth.wav`（F0 中位 197Hz、质心 1889，2.08s），开场句 `voice_open_youth.wav`，四版开场已用新声重混；后续台词一律以它为参考音
+- [ ] 全片配音：正文逐句以 `voice_main_youth.wav` 为参考合成 + 0.25s 气口（`audio_to_audio_plus`），按分镜时间轴对齐；Kokoro `DEFAULT_VOICE` 仍需实机挑选后写死
 - [x] 2026-12-06 重建开场生成脚本并入库（`scripts/make_opening.py`，四版一键重出），光带擦除改为斜向光幕 + 后侧羽化 + 人物先溶解
 - [ ] 鼓掌 / 思考（手托下巴）/ 鞠躬 / 双手叉腰 四个姿态（A、B 各一套）
 - [x] 2026-12-06 开场音效：光带呼鸣 0.48s + 花字咔 0.08s，已混进 `*_vo_sfx.mp4` 四版（峰值 −3.9dB）

@@ -31,8 +31,11 @@ assets/transition/       ★ 主用：透视镜转场，不占视频时长
   A_lens_out.mp4        0.7s，正片末尾 → 收回到眼睛 → 黑
   B_lens_out.mp4        0.7s
 assets/audio/          ★ 固定男主人声（一条声线用到底）
-  voice_c1_cool.wav    清冷少年音（定版推荐）
-  voice_c2_bright.wav  明亮元气少年音（备选）
+  voice_main_youth.wav 定版声线：青春明亮男大（F0≈197Hz）
+  voice_open_youth.wav 开场句「大家好，我是吃饭不放盐。」2.08s
+  voice_c1_cool.wav    清冷低沉少年音（已弃用，留档）
+  voice_c2_bright.wav  明亮元气但偏胸声（已弃用，留档）
+  voice_c3_narrator.wav 旁白腔（备选）
   voice_c3_narrator.wav 纪录片旁白音（备选）
   voice_open_hello.wav 开场固定口播，2.19s，对齐 0.36s 起播
 assets/branding/
@@ -66,6 +69,7 @@ docs/VOICE.md           音色规范、固定口播、开源 TTS 方案（Kokoro
 scripts/compose.py      把一个序列帧目录打包成 mp4
 scripts/make_opening.py 开场 v3 生成器（四版：A/B × 竖/横）
 scripts/tts_kokoro.py  用 Kokoro-82M 本地合成固定人声
+scripts/mix_opening_vo.sh  人声+音效混进开场四版（换声线可一键重出）
 scripts/mix_opening_sfx.sh 把花字/光带音效混进配音版开场
 legacy/                 已废弃的手写矢量方案（仅留档，不再迭代）
 ```
@@ -74,9 +78,11 @@ legacy/                 已废弃的手写矢量方案（仅留档，不再迭�
 
 一条声线贯穿所有期，开场固定一句「大家好，我是吃饭不放盐。」（2.19s，0.36s 起播、2.55s 收在光带之前）。详见 `docs/VOICE.md`。
 
-- 三个候选音色在 `assets/audio/`，推荐 `voice_c1_cool.wav`（清冷少年音，最贴角色）
+- **定版声线 `assets/audio/voice_main_youth.wav`**：20 岁青春男大、明亮清透、尾音上扬；不要低沉气声、不要胸声闷
+- 后续所有动画台词统一以它作参考音（`audio_to_audio_plus`，参考 @音频1），音色不许漂
 - 已混好配音的开场：`assets/opening/v3/*_vo.mp4`（四版，仍为 3.375s）
-- 配音 + 音效成片：`*_vo_sfx.mp4`（花字咔 0.86s、光带呼鸣 2.52s，`scripts/mix_opening_sfx.sh` 可重出）
+- 配音 + 音效成片：`*_vo_sfx.mp4`（人声 0.36s 起、咔 0.86s、呼鸣 2.52s；`scripts/mix_opening_vo.sh <声线wav>` 一键重出）
+- 旧低沉声版本留档：`*_vo_c1.mp4` / `*_vo_sfx_c1.mp4`
 - 本地开源方案：Kokoro-82M（Apache-2.0，82M，CPU 可跑，中文 103 音色）——`python3 scripts/tts_kokoro.py --text "..." --out x.wav`
 
 ## 动作清单
