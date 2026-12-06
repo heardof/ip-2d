@@ -65,4 +65,4 @@
 ## P2 工程
 - [ ] GitHub Pages 开启在线预览
 - [x] 2026-12-06 `build.sh` 入库：`check` 规格自检（四条开场 + 11 风格 + 转场，尺寸/帧数/1MB 上限），`opening` / `styles` 一键重出；当前自检全绿
-- [ ] assets 里 60MB 母版考虑压缩到 2x 分辨率以下（下一轮做无损 PNG 优化）
+- [x] 2026-12-06 assets 无损 PNG 优化：45 张 PNG 用 zlib 9 + optimize 重存（像素零变化），assets 102.7MB → 95.5MB
