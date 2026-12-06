@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-开场 v4 生成器（3.375s / 81 帧 / 24fps）
+开场 v4 生成器（3.0s / 72 帧 / 24fps）
 - A（少年版）与 B（Q 版），9:16 (1080x1920) 与 16:9 (1920x1080)
 - 结构：人物滑入 → 挥手 + 花字 → 光带从左擦除（羽化 + 辉光 + 光丝）→ 内容卡
 - 修复 v3 三处硬伤：光带是无辉光的硬竖线、人物被竖线切断、花字残留
@@ -22,7 +22,7 @@ PAPER = (242, 245, 248)
 MIST = (201, 216, 232)
 PURPLE = (138, 127, 214)
 FPS = 24
-NFRAMES = 81
+NFRAMES = 72
 F_SANS = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 F_SANS_M = "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc"
 F_SANS_L = "/usr/share/fonts/opentype/noto/NotoSansCJK-Light.ttc"
@@ -394,11 +394,11 @@ class Opening:
         t = n / FPS
         W, H = self.size
         # 时间轴
-        ENTRY_END = 0.62
-        T_IN = 0.78          # 花字入场
-        WAVE_IN, WAVE_OUT = 0.95, 2.30
-        INFO_IN = 1.52
-        W0, W1 = 2.52, 2.98  # 光带擦除
+        ENTRY_END = 0.52
+        T_IN = 0.62          # 花字入场
+        WAVE_IN, WAVE_OUT = 0.80, 1.85
+        INFO_IN = 1.34
+        W0, W1 = 2.16, 2.50  # 光带擦除（整条压到 3.0s）
         # 入场
         p = ease_out_cubic(t / ENTRY_END)
         dx = int(round((1 - p) * (560 if self.portrait else 640)))
@@ -439,9 +439,9 @@ class Opening:
 
         # 场景文字（随光带一起化掉，避免残留到内容卡）
         ta = 1.0 if t < W0 else 1 - smoothstep(band_x - 140, band_x + 10, (0 if self.portrait else 0))
-        title_a = smoothstep(T_IN, T_IN + 0.18, t) * (1 - smoothstep(W0 - 0.18, W0 - 0.03, t))
+        title_a = smoothstep(T_IN, T_IN + 0.18, t) * (1 - smoothstep(W0 - 0.16, W0 - 0.02, t))
         title_w = ease_out_cubic((t - T_IN) / 0.34)
-        info_a = smoothstep(INFO_IN, INFO_IN + 0.22, t) * (1 - smoothstep(W0 - 0.20, W0 - 0.05, t))
+        info_a = smoothstep(INFO_IN, INFO_IN + 0.22, t) * (1 - smoothstep(W0 - 0.18, W0 - 0.03, t))
         sc = Image.new("RGBA", self.size, (0, 0, 0, 0))
         scene_text(sc, self.size, self.portrait, title_a, title_w, info_a)
         canvas.alpha_composite(sc)
