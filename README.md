@@ -35,8 +35,10 @@ assets/branding/
   badge_horizontal.png  横排角标
   avatar_mark.png       圆形头像章
 assets/opening/v3/        ★ 个人 IP 开场（3.4s，人先出场）
-  A_open_3s.mp4         角色滑入+挥手 → 左下角「每天 10.5 克盐」→ 白色光带擦除 → 内容卡
-  B_open_3s.mp4         Q 版同款
+  A_open_3s_9x16.mp4    竖屏 1080×1920
+  B_open_3s_9x16.mp4    Q 版竖屏
+  A_open_3s_16x9.mp4    横屏 1920×1080
+  B_open_3s_16x9.mp4    Q 版横屏
 assets/opening/optional/
   title_5s.mp4          旧的长片头（5s），不推荐，仅留档
   end_6s.mp4            旧的长片尾（6s），不推荐，仅留档
