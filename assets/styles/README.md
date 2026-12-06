@@ -8,7 +8,7 @@
 | 黏土定格 | 绘图模型转译 + 程序化 | clips/clay.mp4 | 12fps 抽帧 + 微抖动 + 顶光 + 次表面柔光 |
 | 三维卡通 | 绘图模型转译 + 程序化 | clips/toon3d.mp4 | 三点光 + 轮廓光 + 缓推 + 软阴影 |
 | 美式漫画 | 绘图模型转译 + 程序化 | clips/comic.mp4 | 粗描边 + 网点 + 分格黑框 + 6 阶色 |
-| 水彩手绘 | 绘图模型转译 + 程序化 | clips/watercolor.mp4 | 纸纤维底 + 边缘晕染 + 轻微漂移 |
+| 水彩晕染 | 程序化（base.png 柔化+湿边，无生图） | clips/watercolor.mp4 | 冷白纸底 + 三块淡蓝水洗 + 湿边加深 + 纸纹颗粒 + 外圈淡蓝晕；脚本 `scripts/style_watercolor.py` |
 | 剪纸定格 | 程序化（base.png 色阶分层，无生图） | clips/papercut.mp4 | 3px 纸边白茬 + 纸片厚度 + 双层零模糊硬投影 + 静态纸纤维；脚本 `scripts/style_papercut.py` |
 | 国风水墨 | 绘图模型转译 + 程序化 | clips/ink.mp4 | 宣纸底 + 淡墨远山 + 朱红印章 |
 | 低多边形 | 绘图模型转译 + 程序化 | clips/lowpoly.mp4 | 面片化 + 冷光轮廓 + 软影 |
