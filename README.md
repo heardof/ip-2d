@@ -87,6 +87,12 @@ legacy/                 已废弃的手写矢量方案（仅留档，不再迭�
 - 旧低沉声版本留档：`*_vo_c1.mp4` / `*_vo_sfx_c1.mp4`
 - 本地开源方案：Kokoro-82M（Apache-2.0，82M，CPU 可跑，中文 103 音色）——`python3 scripts/tts_kokoro.py --text "..." --out x.wav`
 
+## 花字
+
+- 默认竖排（style-bible「标题竖排、右对齐、一次只出现一行」）：`吃饭不放盐` 五字竖列在左上，右挂竖向紫色渐变线
+- 想回横排旧版：`OP_FLAT=1 python3 scripts/make_opening.py`
+- 手势姿态为硬切换（手势层是整身重绘，交叉淡化会在中段露出母版旧手）
+
 ## 片尾
 
 - 生成：`python3 scripts/make_closing.py`（竖/横双版，3.5s / 84 帧）

@@ -102,9 +102,9 @@ def make_bg(size, seed=7):
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
 
 
-def gradient_line(width, thick, alpha_max):
-    arr = np.zeros((thick, width, 4), np.uint8)
-    fade = np.linspace(1.0, 0.0, width)[None, :]
+def gradient_line(width, thick, alpha_max, vertical=False):
+    arr = np.zeros((width, thick, 4) if vertical else (thick, width, 4), np.uint8)
+    fade = (np.linspace(1.0, 0.0, width)[:, None] if vertical else np.linspace(1.0, 0.0, width)[None, :])
     arr[..., 0] = PURPLE[0]
     arr[..., 1] = PURPLE[1]
     arr[..., 2] = PURPLE[2]
@@ -355,11 +355,26 @@ def scene_text(im, size, portrait, alpha_title, title_line_w, alpha_info):
         ix, iy = 112, 742
     tfont = font(F_SANS_BLK, title_size)
     ty -= int(round(8 * (1 - alpha_title))) if alpha_title > 0 else 0
-    put_text(im, (tx, ty), "吃饭不放盐", tfont, PAPER + (255,), alpha=int(240 * alpha_title),
-             shadow=(0, 0, 0, 130, 4, 6, 18))
-    if title_line_w > 0:
-        lw = int(300 * title_line_w)
-        im.alpha_composite(gradient_line(max(lw, 1), 3, 210 * alpha_title), (tx, ty + title_size + 22))
+    if os.environ.get("OP_FLAT") == "1":
+        put_text(im, (tx, ty), "吃饭不放盐", tfont, PAPER + (255,), alpha=int(240 * alpha_title),
+                 shadow=(0, 0, 0, 130, 4, 6, 18))
+        if title_line_w > 0:
+            lw = int(300 * title_line_w)
+            im.alpha_composite(gradient_line(max(lw, 1), 3, 210 * alpha_title), (tx, ty + title_size + 22))
+    else:
+        # 花字竖排（style-bible：标题竖排、右对齐、一次只出现一行）
+        step = title_size + 20
+        col_h = step * 5 - 20
+        cw_max = 0
+        for i, c in enumerate("吃饭不放盐"):
+            w_ = text_w(c, tfont)
+            cw_max = max(cw_max, w_)
+            put_text(im, (tx + cw_max - w_, ty + i * step), c, tfont, PAPER + (255,),
+                     alpha=int(240 * alpha_title), shadow=(0, 0, 0, 130, 4, 6, 18))
+        if title_line_w > 0:
+            lh = int(col_h * title_line_w)
+            im.alpha_composite(gradient_line(max(lh, 1), 3, 210 * alpha_title, vertical=True),
+                               (tx + cw_max + 20, ty))
     # 左下数据
     d = ImageDraw.Draw(im)
     d.rectangle([ix, iy + 8, ix + 4, iy + 96], fill=PURPLE + (int(210 * alpha_info),))
@@ -408,9 +423,8 @@ class Opening:
         # 眨眼
         blink = any(abs(n - b) <= 2 for b in (6, 40, 62))
         # 挥手姿态交叉
-        wave_a = 0
-        if WAVE_IN <= t <= WAVE_OUT:
-            wave_a = min(smoothstep(WAVE_IN, WAVE_IN + 0.12, t), 1 - smoothstep(WAVE_OUT - 0.12, WAVE_OUT, t))
+        # 姿态硬切换：手势层是整身重绘，交叉淡化会在中段露出母版旧手（叠手幻影）
+        wave_a = 1.0 if (WAVE_IN <= t <= WAVE_OUT) else 0.0
         # 擦除进度
         wipe = smoothstep(W0, W1, t)
         band_x = -120 + (W + 320) * wipe
