@@ -33,6 +33,16 @@
 
 `assets/opening/v3/` 下新增 `*_vo.mp4` 四版（A/B × 9:16/16:9），即在原片基础上混入 `voice_open_hello.wav`，时长仍是 3.375s。
 
+## 开场音效
+
+`assets/audio/sfx_click.wav`（0.08s，花字「咔」）与 `sfx_whoosh.wav`（0.48s，光带呼鸣）已入库，混音脚本 `scripts/mix_opening_sfx.sh`：
+
+- 咔：0.86s 起，音量 0.5，压在花字入场
+- 呼鸣：2.52s 起，音量 0.55，跟着光带擦除走
+- 混音后峰值 −3.9dB，均值 −23.4dB，不盖人声
+
+成片：`assets/opening/v3/*_vo_sfx.mp4`（四版，3.375s）。
+
 ## 开源音色方案（本地可跑，不用买商用 API）
 
 | 方案 | 体量 | 许可 | 中文男声 | 适合 |

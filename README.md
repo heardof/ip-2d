@@ -66,6 +66,7 @@ docs/VOICE.md           音色规范、固定口播、开源 TTS 方案（Kokoro
 scripts/compose.py      把一个序列帧目录打包成 mp4
 scripts/make_opening.py 开场 v3 生成器（四版：A/B × 竖/横）
 scripts/tts_kokoro.py  用 Kokoro-82M 本地合成固定人声
+scripts/mix_opening_sfx.sh 把花字/光带音效混进配音版开场
 legacy/                 已废弃的手写矢量方案（仅留档，不再迭代）
 ```
 
@@ -75,6 +76,7 @@ legacy/                 已废弃的手写矢量方案（仅留档，不再迭�
 
 - 三个候选音色在 `assets/audio/`，推荐 `voice_c1_cool.wav`（清冷少年音，最贴角色）
 - 已混好配音的开场：`assets/opening/v3/*_vo.mp4`（四版，仍为 3.375s）
+- 配音 + 音效成片：`*_vo_sfx.mp4`（花字咔 0.86s、光带呼鸣 2.52s，`scripts/mix_opening_sfx.sh` 可重出）
 - 本地开源方案：Kokoro-82M（Apache-2.0，82M，CPU 可跑，中文 103 音色）——`python3 scripts/tts_kokoro.py --text "..." --out x.wav`
 
 ## 动作清单
