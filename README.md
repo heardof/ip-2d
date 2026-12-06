@@ -42,6 +42,11 @@ assets/opening/v3/        ★ 个人 IP 开场（3.4s，人先出场）
 assets/opening/optional/
   title_5s.mp4          旧的长片头（5s），不推荐，仅留档
   end_6s.mp4            旧的长片尾（6s），不推荐，仅留档
+assets/styles/          ★ 风格适配（同一角色 8 种动画语言）
+  README.md             风格对照表与复刻步骤
+  raw/                  8 张风格转译母图（透明底）
+  clips/                8 条 2.2s 样片
+  styles_poster.jpg     八宫格总览
 assets/demo/            成品演示
   A_actions.mp4        站立（呼吸/眨眼/说话）→挥手→指向→摊手，8.4s
   A_walk.mp4           侧身走路循环，3s
