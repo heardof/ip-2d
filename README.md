@@ -30,6 +30,11 @@ assets/transition/       ★ 主用：透视镜转场，不占视频时长
   B_lens_in.mp4         0.8s，Q 版同款
   A_lens_out.mp4        0.7s，正片末尾 → 收回到眼睛 → 黑
   B_lens_out.mp4        0.7s
+assets/audio/          ★ 固定男主人声（一条声线用到底）
+  voice_c1_cool.wav    清冷少年音（定版推荐）
+  voice_c2_bright.wav  明亮元气少年音（备选）
+  voice_c3_narrator.wav 纪录片旁白音（备选）
+  voice_open_hello.wav 开场固定口播，2.19s，对齐 0.36s 起播
 assets/branding/
   badge_vertical.png    竖排角标（透明底，常驻）
   badge_horizontal.png  横排角标
@@ -57,10 +62,20 @@ assets/demo/            成品演示
 style-bible.json        色板 / 字体 / 版式规矩
 characters.json         角色参数与动作清单
 docs/RIG.md             合成与绑定说明（画布、缩放、轴心、补丁）
+docs/VOICE.md           音色规范、固定口播、开源 TTS 方案（Kokoro）
 scripts/compose.py      把一个序列帧目录打包成 mp4
 scripts/make_opening.py 开场 v3 生成器（四版：A/B × 竖/横）
+scripts/tts_kokoro.py  用 Kokoro-82M 本地合成固定人声
 legacy/                 已废弃的手写矢量方案（仅留档，不再迭代）
 ```
+
+## 配音
+
+一条声线贯穿所有期，开场固定一句「大家好，我是吃饭不放盐。」（2.19s，0.36s 起播、2.55s 收在光带之前）。详见 `docs/VOICE.md`。
+
+- 三个候选音色在 `assets/audio/`，推荐 `voice_c1_cool.wav`（清冷少年音，最贴角色）
+- 已混好配音的开场：`assets/opening/v3/*_vo.mp4`（四版，仍为 3.375s）
+- 本地开源方案：Kokoro-82M（Apache-2.0，82M，CPU 可跑，中文 103 音色）——`python3 scripts/tts_kokoro.py --text "..." --out x.wav`
 
 ## 动作清单
 
