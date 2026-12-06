@@ -1,0 +1,56 @@
+{
+  "ip": "吃饭不放盐",
+  "style": "青春明亮男大",
+  "reference": {
+    "file": "assets/audio/voice_main_youth.wav",
+    "f0MedianHz": 197,
+    "f0P90Hz": 230,
+    "spectralCentroid": 1889,
+    "durationSec": 2.08,
+    "channels": 2,
+    "sampleRate": 44100
+  },
+  "timbre": {
+    "pitch": "中高，尾音上扬",
+    "energy": "明亮靠前、带笑意",
+    "forbidden": ["压低嗓子", "胸声闷响", "气声耳语", "播音腔"],
+    "age": "20 岁上下男大",
+    "speed": "4.8–5.2 字/秒"
+  },
+  "fixedLines": {
+    "greet": {
+      "text": "大家好，我是吃饭不放盐。",
+      "file": "assets/audio/voice_open_youth.wav",
+      "durationSec": 2.08,
+      "usage": "开场 0.36s 起播，2.44s 收口，接光带擦除"
+    },
+    "opening": {
+      "text": "今天这期，不放盐。",
+      "file": "assets/audio/vo_line_open.wav",
+      "durationSec": 1.5,
+      "usage": "正片第一句，永远不改"
+    },
+    "closing": {
+      "text": "少盐，多味。我是吃饭不放盐，下期见。",
+      "file": "assets/audio/vo_line_close.wav",
+      "durationSec": 3.03,
+      "usage": "片尾同步念，句尾放慢半拍"
+    }
+  },
+  "ifx": {
+    "click": { "file": "assets/audio/sfx_click.wav", "durationSec": 0.08, "at": "0.86s", "gain": 0.5 },
+    "whoosh": { "file": "assets/audio/sfx_whoosh.wav", "durationSec": 0.48, "at": "2.52s", "gain": 0.55 }
+  },
+  "pipeline": {
+    "localOpenSource": "Kokoro-82M v1.1-zh（Apache-2.0，CPU 可跑）",
+    "script": "scripts/tts_kokoro.py",
+    "lineGeneration": "audio_to_audio_plus，@音频1 = assets/audio/voice_main_youth.wav",
+    "remix": "bash scripts/mix_opening_vo.sh assets/audio/voice_open_youth.wav"
+  },
+  "rules": [
+    "一条声线用到底，不按情绪换音色，只调语速与气口",
+    "两句固定口播每期不改，改了就丢听觉锚点",
+    "新台词一律以 reference 为参考音合成，禁止重新描述音色碰运气",
+    "混音后峰值不超过 −1.5dB，人声段 RMS 不低于 2500"
+  ]
+}

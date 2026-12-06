@@ -65,7 +65,9 @@ assets/demo/            成品演示
 style-bible.json        色板 / 字体 / 版式规矩
 characters.json         角色参数与动作清单
 docs/RIG.md             合成与绑定说明（画布、缩放、轴心、补丁）
+voice.json              音色 / 固定口播 / 音效 / 混音链路的机器可读规范
 docs/VOICE.md           音色规范、固定口播、开源 TTS 方案（Kokoro）
+build.sh                一条命令重建与自检（check / opening / styles / all）
 scripts/compose.py      把一个序列帧目录打包成 mp4
 scripts/make_opening.py 开场 v3 生成器（四版：A/B × 竖/横）
 scripts/tts_kokoro.py  用 Kokoro-82M 本地合成固定人声
