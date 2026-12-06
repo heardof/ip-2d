@@ -27,17 +27,23 @@ def safe_paste(dst, im, x, y):
     elif sx or sy: src = src.crop((sx, sy, src.width, src.height))
     dst.alpha_composite(src, (x, y)) if src.mode == "RGBA" else dst.paste(src, (x, y))
 
-def build(portrait):
+def build(portrait, who="a"):
     W, H = canvas_size(portrait)
     bg = mo.make_bg((W, H), seed=23).convert("RGBA")
     if portrait:
-        ch = mo.Char("a", (W, H), 1080, 540, 1830)
+        if who == "a":
+            ch = mo.Char(who, (W, H), 1080, 540, 1830)
+        else:
+            ch = mo.Char(who, (W, H), 1180, 540, 1840)   # Q 版头身比大，放大到 1180
         t_size, s_size = 120, 52
         t_y, s_y = 292, 514
         t_x = (W - 0) // 2
         align = "center"
     else:
-        ch = mo.Char("a", (W, H), 860, 470, 1040)
+        if who == "a":
+            ch = mo.Char(who, (W, H), 860, 470, 1040)
+        else:
+            ch = mo.Char(who, (W, H), 780, 440, 1034)
         t_size, s_size = 104, 46
         t_y, s_y = 352, 522
         t_x = 1010
@@ -53,7 +59,7 @@ def build(portrait):
     mark = mo.load_asset("assets/branding/avatar_mark.png")
     mark = mo.resize_rgba(mark, (92, 92))
 
-    frames_dir = "/tmp/closing_%s" % ("9x16" if portrait else "16x9")
+    frames_dir = "/tmp/closing_%s_%s" % (who, "9x16" if portrait else "16x9")
     os.makedirs(frames_dir, exist_ok=True)
     for n in range(NFRAMES):
         t = n / FPS
@@ -117,15 +123,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--still", default="")
+    ap.add_argument("--who", default="ab")
     ap.add_argument("--out", default=os.path.join(ROOT, "assets/closing"))
     a = ap.parse_args()
     stills = [int(x) for x in a.still.split(",") if x.strip()] if a.still else None
     os.makedirs(a.out, exist_ok=True)
-    for tag, portrait, ratio in (("A", True, "9x16"), ("A", False, "16x9")):
+    combos = [("a", "A", True, "9x16"), ("a", "A", False, "16x9"),
+              ("b", "B", True, "9x16"), ("b", "B", False, "16x9")]
+    for who, tag, portrait, ratio in combos:
+        if who not in a.who: continue
         key = f"{tag}:{ratio}"
         if a.only and key != a.only: continue
-        d, size = build(portrait)
-        out = os.path.join(a.out, f"closing_{ratio}.mp4")
+        d, size = build(portrait, who)
+        name = f"closing_{ratio}.mp4" if tag == "A" else f"closing_B_{ratio}.mp4"
+        out = os.path.join(a.out, name)
         encode(d, out, size)
         print("done:", out, round(os.path.getsize(out) / 1024), "KB", NFRAMES, "frames")
         if stills:

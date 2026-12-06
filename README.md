@@ -95,7 +95,7 @@ legacy/                 已废弃的手写矢量方案（仅留档，不再迭�
 
 ## 片尾
 
-- 生成：`python3 scripts/make_closing.py`（竖/横双版，3.5s / 84 帧）
+- 生成：`python3 scripts/make_closing.py`（A/B × 竖/横，3.5s / 84 帧；`--who b` 只出 Q 版）
 - 配音：`bash scripts/mix_closing.sh` → `assets/closing/closing_{9x16,16x9}_vo.mp4`（`vo_line_close.wav` 0.30s 起）
 
 ## 动作清单
