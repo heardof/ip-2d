@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 一条命令重建 / 自检整库
 #   bash build.sh check            规格自检（开场/片尾/风格/转场/角标/音轨，秒级）
+#   bash build.sh captions         重出开场/片尾 SRT 字幕（供平台挂字幕）
 #   bash build.sh audio            响度体检（-16 LUFS ±1 / TP ≤ -1.5，--fix 归一）
 #   bash build.sh sync             核对本地与 GitHub 远端文件是否一一对应
 #   bash build.sh opening          重出开场四版 + 配音 + 音效
@@ -106,6 +107,7 @@ PY
 case "${1:-check}" in
   check) need ffprobe; check ;;
   sync) need python3; sync ;;
+  captions) need python3; python3 scripts/make_srt.py ;;
   audio) need python3; python3 scripts/audio_qa.py "${@:2}" ;;
   opening) need python3; need ffmpeg
     python3 scripts/make_opening.py || exit 1
@@ -117,5 +119,5 @@ case "${1:-check}" in
     [[ -f scripts/style_render_extra.py ]] && python3 scripts/style_render_extra.py sand vhs crayon
     check ;;
   all) bash "$0" opening && bash "$0" styles ;;
-  *) echo "用法：bash build.sh [check|sync|audio|opening|styles|all]"; exit 1 ;;
+  *) echo "用法：bash build.sh [check|sync|captions|audio|opening|styles|all]"; exit 1 ;;
 esac
