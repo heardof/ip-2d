@@ -87,6 +87,11 @@ legacy/                 已废弃的手写矢量方案（仅留档，不再迭�
 - 旧低沉声版本留档：`*_vo_c1.mp4` / `*_vo_sfx_c1.mp4`
 - 本地开源方案：Kokoro-82M（Apache-2.0，82M，CPU 可跑，中文 103 音色）——`python3 scripts/tts_kokoro.py --text "..." --out x.wav`
 
+## 片尾
+
+- 生成：`python3 scripts/make_closing.py`（竖/横双版，3.5s / 84 帧）
+- 配音：`bash scripts/mix_closing.sh` → `assets/closing/closing_{9x16,16x9}_vo.mp4`（`vo_line_close.wav` 0.30s 起）
+
 ## 动作清单
 
 | 动作 | A 少年版 | B Q 版 |
