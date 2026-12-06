@@ -334,6 +334,20 @@ def card_layer(size, portrait, t, intro_alpha=1.0, bar_t=1.0):
         im.alpha_composite(bar, (bar_x, bar_top))
         put_text(im, (bar_x + target + 18, bar_top + (2 if portrait else -4)), f"{val:,} mg", f_val,
                  PAPER + (255,), alpha=int(210 * intro_alpha) if bar_t >= 0.98 else 0)
+    # 中段留白补一块核心数字（原来 1040–1720 之间近 700px 空白）
+    ny = 1120 if portrait else 646
+    nbig = font(F_SERIF, 148 if portrait else 120)
+    nunit = font(F_SANS_M, 44 if portrait else 38)
+    ncap = font(F_SANS, 38 if portrait else 32)
+    put_text(im, (mx, ny), "10.5", nbig, PAPER + (255,), alpha=int(250 * intro_alpha),
+             shadow=(0, 0, 0, 110, 4, 6, 16))
+    nw = text_w("10.5", nbig)
+    put_text(im, (mx + nw + 20, ny + (86 if portrait else 70)), "克 / 每天", nunit, MIST + (255,),
+             alpha=int(220 * intro_alpha))
+    im.alpha_composite(gradient_line(int(nw), 4, 190 * intro_alpha), (mx, ny + (186 if portrait else 150)))
+    put_text(im, (mx, ny + (204 if portrait else 168)), "推荐值 5 克 · 一天吃进约 2 倍", ncap, MIST + (255,),
+             alpha=int(200 * intro_alpha))
+
     # 底部口播
     qa = int(225 * intro_alpha)
     d.rectangle([mx, quote_y + 6, mx + 4, quote_y + 74], fill=PURPLE + (qa,))
